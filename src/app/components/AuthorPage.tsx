@@ -32,7 +32,7 @@ export function AuthorPage() {
               <div className="mt-10 grid gap-8 border-t border-pink-100 pt-8 md:grid-cols-2">
                 <div>
                   <h2 className="flex items-center gap-2 font-heading text-xl font-black text-gray-900">
-                    <BadgeCheck className="h-5 w-5 text-primary" aria-hidden="true" /> Credentials
+                    <BadgeCheck className="h-5 w-5 text-primary" aria-hidden="true" /> Background
                   </h2>
                   <ul className="mt-4 space-y-3 text-gray-600">
                     {author.credentials.map((credential) => (

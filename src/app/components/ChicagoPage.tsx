@@ -6,6 +6,8 @@ import { ContactSection } from "./ContactSection";
 import psosLogo from '../../imports/58DE67EF-9F2A-4EBC-801D-9740E0F22DE5.JPG';
 import chicagoHeroPhoto from '../../imports/Screenshot_2026-09-25_at_7.46.43_PM_2.png';
 
+import { chicagoMembers } from "../chicagoMembers";
+
 export function ChicagoPage() {
   const achievements = [
     {
@@ -82,70 +84,28 @@ export function ChicagoPage() {
             <div className="text-center mb-16">
               <h2 className="text-3xl md:text-4xl mb-6 text-gradient">Chapter Leadership</h2>
               <p className="text-lg md:text-xl text-gray-600 leading-relaxed">
-                Meet the dedicated co-presidents leading our founding chapter.
+                Meet the Chicago Medical Campus team.
               </p>
             </div>
             
-            <div className="grid md:grid-cols-2 gap-12">
-              {/* Co-President 1 */}
-              <Card className="p-8 border-pink-100 hover:shadow-lg transition-all duration-300">
-                <div className="text-center">
-                  <div className="w-32 h-32 mx-auto mb-6 bg-gradient-to-br from-pink-100 to-pink-200 rounded-full p-2">
-                    <ImageWithFallback
-                      src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
-                      alt="Co-President 1"
-                      className="w-full h-full object-cover rounded-full"
-                    />
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {chicagoMembers.map((member) => (
+                <Card key={member.name} className="border-pink-100 p-6">
+                  <div className="mb-5 flex h-28 w-28 items-center justify-center overflow-hidden rounded-full bg-pink-100">
+                    <span className="text-3xl font-bold text-primary" aria-hidden="true">
+                      {member.name.split(" ").map((name) => name[0]).join("")}
+                    </span>
                   </div>
-                  
-                  <h3 className="text-xl mb-2 text-gray-800">Co-President Name</h3>
-                  <div className="inline-block bg-pink-100 text-primary px-3 py-1 rounded-full text-sm mb-4">
-                    Co-President
-                  </div>
-                  
-                  <p className="text-gray-600 leading-relaxed mb-4">
-                    [Brief bio about the co-president's background, involvement with the organization, 
-                    and passion for skin health advocacy. This space is reserved for their personal 
-                    story and leadership contributions.]
+                  <h3 className="mb-2 text-xl text-gray-800">{member.name}</h3>
+                  <p className="mb-4 font-semibold text-primary">{member.role}</p>
+                  <p className="leading-relaxed text-gray-600">{member.background}</p>
+                  {"studies" in member && <p className="mt-2 text-gray-600">{member.studies}</p>}
+                  <p className="mt-4 text-sm leading-relaxed text-gray-600">
+                    Favorite skincare product
+                    <span className="mt-1 block text-gray-800">{member.favoriteProduct}</span>
                   </p>
-                  
-                  <div className="space-y-2 text-sm text-gray-500">
-                    <div>• Area of Focus: [Specialty area]</div>
-                    <div>• Joined: [Year]</div>
-                    <div>• Background: [Brief background]</div>
-                  </div>
-                </div>
-              </Card>
-              
-              {/* Co-President 2 */}
-              <Card className="p-8 border-pink-100 hover:shadow-lg transition-all duration-300">
-                <div className="text-center">
-                  <div className="w-32 h-32 mx-auto mb-6 bg-gradient-to-br from-pink-100 to-pink-200 rounded-full p-2">
-                    <ImageWithFallback
-                      src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
-                      alt="Co-President 2"
-                      className="w-full h-full object-cover rounded-full"
-                    />
-                  </div>
-                  
-                  <h3 className="text-xl mb-2 text-gray-800">Co-President Name</h3>
-                  <div className="inline-block bg-pink-100 text-primary px-3 py-1 rounded-full text-sm mb-4">
-                    Co-President
-                  </div>
-                  
-                  <p className="text-gray-600 leading-relaxed mb-4">
-                    [Brief bio about the co-president's background, involvement with the organization, 
-                    and passion for skin health advocacy. This space is reserved for their personal 
-                    story and leadership contributions.]
-                  </p>
-                  
-                  <div className="space-y-2 text-sm text-gray-500">
-                    <div>• Area of Focus: [Specialty area]</div>
-                    <div>• Joined: [Year]</div>
-                    <div>• Background: [Brief background]</div>
-                  </div>
-                </div>
-              </Card>
+                </Card>
+              ))}
             </div>
           </div>
         </div>

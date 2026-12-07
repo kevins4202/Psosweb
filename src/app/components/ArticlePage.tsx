@@ -26,7 +26,7 @@ export function ArticlePage() {
                 {author.name}
               </Link>
             </span>
-            <span>{article.date}</span>
+            {article.date && <span>{article.date}</span>}
             <span className="flex items-center gap-1.5"><Clock className="h-4 w-4" aria-hidden="true" />{article.readTime}</span>
           </div>
         </div>
@@ -37,14 +37,41 @@ export function ArticlePage() {
           <div className="max-w-3xl">
             {article.sections.map((section, index) => (
               <section key={section.heading ?? index} className="mb-12">
+                {section.image && (
+                  <figure className="mb-8">
+                    <img src={section.image} alt={section.caption ?? ""} className="h-auto w-full rounded-xl" />
+                    {section.caption && <figcaption className="mt-3 text-sm leading-6 text-gray-600">{section.caption}</figcaption>}
+                  </figure>
+                )}
                 {section.heading && <h2 className="mb-5 font-heading text-3xl font-black text-gray-900">{section.heading}</h2>}
                 <div className="space-y-6">
                   {section.paragraphs.map((paragraph) => (
-                    <p key={paragraph} className="text-[1.08rem] leading-8 text-gray-700">{paragraph}</p>
+                    <p key={paragraph} className="text-[1.08rem] leading-8 text-gray-700">{paragraph.split(/(\[\d+\])/g).map((part, partIndex) => {
+                      const reference = part.match(/^\[(\d+)\]$/);
+                      return reference
+                        ? <sup key={partIndex}><a href={`#source-${reference[1]}`} className="text-primary underline" aria-label={`Source ${reference[1]}`}>{part}</a></sup>
+                        : part;
+                    })}</p>
                   ))}
                 </div>
               </section>
             ))}
+            {article.sources && (
+              <section aria-labelledby="article-sources" className="mt-12">
+                <h2 id="article-sources" className="mb-5 font-heading text-2xl font-black text-gray-900">Sources</h2>
+                <ol className="list-decimal space-y-4 pl-6 text-sm leading-6 text-gray-600">
+                  {article.sources.map((source, index) => (
+                    <li key={index} id={`source-${index + 1}`} className="scroll-mt-28 break-words">
+                      {source.split(/(https?:\/\/[^\s]+)/g).map((part, partIndex) =>
+                        /^https?:\/\//.test(part)
+                          ? <a key={partIndex} href={part} target="_blank" rel="noreferrer" className="text-primary underline">{part}</a>
+                          : part
+                      )}
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )}
             <div className="mt-14 rounded-2xl border border-pink-100 bg-pink-50 p-6 text-sm leading-6 text-gray-600">
               This article is for educational purposes and is not a substitute
               for personalized medical advice. Consult a qualified healthcare
@@ -56,7 +83,7 @@ export function ArticlePage() {
             <h2 className="mt-3 font-heading text-xl font-black text-gray-900">{author.name}</h2>
             <p className="mt-2 text-sm leading-6 text-gray-600">{author.role}</p>
             <Link to={`/authors/${author.slug}`} className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-primary hover:gap-3">
-              View credentials <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              Read author bio <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </aside>
         </div>

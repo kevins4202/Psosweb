@@ -54,8 +54,8 @@ export function BlogPage() {
             </div>
             <div className="flex flex-col justify-center p-8 md:p-14">
               <div className="mb-5 flex flex-wrap gap-x-4 gap-y-1 text-sm text-gray-500">
-                <span>{featured.date}</span>
-                <span aria-hidden="true">•</span>
+                {featured.date && <span>{featured.date}</span>}
+                {featured.date && <span aria-hidden="true">•</span>}
                 <span>{featured.readTime}</span>
               </div>
               <h2 id="featured-article" className="font-heading text-3xl font-black leading-tight text-gray-900 md:text-5xl">

@@ -1,37 +1,39 @@
 import { MapPin, ArrowRight, Plus } from "lucide-react";
 import { Button } from "./ui/button";
 import heroImage from "../../../IMG_4576.jpg";
+import chapterMap from "../../assets/us-chapters.svg";
 
 export function HeroSection() {
+  // Positions use the map SVG’s Albers USA projection in its 975 × 610 viewport.
   const chapters = [
     {
       name: "Chicago Chapter",
       city: "Chicago, IL",
       route: "chicago",
-      x: 64.5,
-      y: 40,
+      x: 65.4584,
+      y: 37.0676,
     },
     {
       name: "University of Michigan",
       city: "Ann Arbor, MI",
       route: "michigan",
-      x: 70,
-      y: 39,
+      x: 71.9831,
+      y: 34.4145,
       affiliation: "University of Michigan",
     },
     {
       name: "Union County Chapter",
       city: "Union County, NJ",
       route: "newjersey",
-      x: 82,
-      y: 44,
+      x: 88.7346,
+      y: 35.7840,
     },
     {
       name: "University of Iowa",
       city: "Iowa City, IA",
       route: "iowa",
-      x: 57.5,
-      y: 42,
+      x: 58.7889,
+      y: 38.6036,
       affiliation: "University of Iowa",
       comingSoon: true,
     },
@@ -39,8 +41,8 @@ export function HeroSection() {
       name: "North Carolina Chapter",
       city: "North Carolina",
       route: "northcarolina",
-      x: 78,
-      y: 57,
+      x: 81.3116,
+      y: 57.5187,
     },
   ];
 
@@ -189,16 +191,18 @@ export function HeroSection() {
 
           <div className="relative mx-auto max-w-6xl">
 
-            <div className="relative aspect-[1.55/1] w-full">
+            <div className="relative aspect-[975/610] w-full">
 
               {/* Pink glow */}
               <div className="absolute inset-[12%] rounded-full bg-pink-100/50 blur-3xl" />
 
-              {/* 960px Wikimedia map */}
+              {/* Match the SVG viewport so marker percentages share the image bounds. */}
               <img
-                src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Blank_US_Map_%28states_only%29.svg/960px-Blank_US_Map_%28states_only%29.svg.png"
+                src={chapterMap}
                 alt="Map of the United States"
-                className="absolute inset-0 z-10 h-full w-full object-contain opacity-90"
+                width={975}
+                height={610}
+                className="absolute inset-0 z-10 h-full w-full opacity-90"
               />
 
               {/* =================================================
@@ -388,7 +392,7 @@ export function HeroSection() {
 
           {/* Attribution */}
           <p className="mt-6 text-center text-[10px] text-gray-300">
-            U.S. map: Heitordp, CC0, via Wikimedia Commons
+            U.S. map data: U.S. Census Bureau, via us-atlas
           </p>
 
         </div>

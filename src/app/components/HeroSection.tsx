@@ -228,7 +228,7 @@ export function HeroSection() {
                         chapter.comingSoon
                       )
                     }
-                    className={`relative flex h-14 w-14 items-center justify-center ${
+                    className={`relative flex h-6 w-6 items-center justify-center sm:h-14 sm:w-14 ${
                       chapter.comingSoon
                         ? "cursor-default"
                         : "cursor-pointer"
@@ -239,21 +239,21 @@ export function HeroSection() {
                     {/* Pulse */}
                     {!chapter.comingSoon && (
                       <>
-                        <span className="absolute h-10 w-10 animate-ping rounded-full bg-pink-500/20" />
+                        <span className="absolute h-4 w-4 animate-ping sm:h-10 sm:w-10 rounded-full bg-pink-500/20" />
 
-                        <span className="absolute h-8 w-8 rounded-full bg-pink-400/20" />
+                        <span className="absolute h-4 w-4 rounded-full sm:h-8 sm:w-8 bg-pink-400/20" />
                       </>
                     )}
 
                     {/* Dot */}
                     <span
-                      className={`relative flex h-7 w-7 items-center justify-center rounded-full border-[3px] border-white shadow-xl transition-all duration-300 group-hover:scale-125 ${
+                      className={`relative flex h-3 w-3 items-center justify-center rounded-full border-2 sm:h-7 sm:w-7 sm:border-[3px] border-white shadow-xl transition-all duration-300 group-hover:scale-125 ${
                         chapter.comingSoon
                           ? "bg-gray-400"
                           : "bg-primary"
                       }`}
                     >
-                      <span className="h-2.5 w-2.5 rounded-full bg-white" />
+                      <span className="h-1 w-1 rounded-full bg-white sm:h-2.5 sm:w-2.5" />
                     </span>
 
                   </button>
@@ -266,7 +266,7 @@ export function HeroSection() {
                     className="
                       pointer-events-none
                       absolute
-                      bottom-[58px]
+                      bottom-[26px] sm:bottom-[58px]
                       left-1/2
                       z-50
                       w-[240px]

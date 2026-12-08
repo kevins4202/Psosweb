@@ -18,10 +18,14 @@ export function AuthorPage() {
           </Link>
           <div className="grid gap-12 lg:grid-cols-[16rem_1fr]">
             <div>
-              <div className="flex aspect-square items-center justify-center rounded-[3rem_1rem_3rem_1rem] bg-[var(--matcha-light)]">
-                <span className="font-heading text-7xl font-black text-[var(--matcha-dark)]" aria-hidden="true">
-                  {author.name.split(" ").map((name) => name[0]).join("")}
-                </span>
+              <div className="flex aspect-square items-center justify-center overflow-hidden rounded-[3rem_1rem_3rem_1rem] bg-[var(--matcha-light)]">
+                {author.photo ? (
+                  <img src={author.photo} alt={author.name} className="h-full w-full object-cover object-top" />
+                ) : (
+                  <span className="font-heading text-7xl font-black text-[var(--matcha-dark)]" aria-hidden="true">
+                    {author.name.split(" ").map((name) => name[0]).join("")}
+                  </span>
+                )}
               </div>
             </div>
             <div>

@@ -5,6 +5,7 @@ export type Author = {
   credentials: string[];
   bio: string;
   focus: string;
+  photo?: string;
 };
 
 export type Article = {
@@ -24,6 +25,7 @@ export const authors: Author[] = [
 {
   "slug": "henry-lefever",
   "name": "Henry Lefever",
+  "photo": "/authors/henry-lefever.png",
   "role": "Project Save Our Skin Contributor",
   "credentials": [
     "University of Michigan student in Molecular, Cellular, and Developmental Biology",
